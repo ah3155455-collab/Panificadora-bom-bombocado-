@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panificadora Bom Bocado | Cascavel - PR</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--fundo:#fbf4e6;--texto:#3b2417;--cartao:#fff;--ouro:#c9a15a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fundo:#24160e;--texto:#fbf4e6;--cartao:#3b2417}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 Figtree,system-ui,sans-serif}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.1}h2{font-size:2.2rem;margin-top:0}
+header{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--fundo);display:flex;gap:12px;padding:10px 16px}
+nav{display:flex;gap:16px;overflow-x:auto;flex:1;white-space:nowrap}a{color:inherit}
+.capa{height:100vh;height:100svh;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:8vw 24px 64px;color:#fff;background:#3b2417}
+#fundo{position:absolute;inset:0;background:linear-gradient(#0002,#2a170ce6),url(images/capa.jpg) center/cover,#a8652b;animation:zoom 7s ease-out both}
+@keyframes zoom{from{scale:1.18}}
+.capa>div:last-child{position:relative}h1{font-size:clamp(3rem,9vw,5rem);margin:0}
+button,.botao{font:inherit;cursor:pointer;border:0;border-radius:99px;padding:10px 20px;background:#a8652b;color:#fff;font-weight:600;text-decoration:none;display:inline-block;transition:transform .2s}
+button:active,.botao:active{transform:scale(.94)}button:disabled{opacity:.5}
+section{max-width:900px;margin:auto;padding:80px 20px 20px}
+.aparece{opacity:0;translate:0 24px;transition:.8s}.visto{opacity:1;translate:0}
+#mosaico{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.foto{height:190px;border-radius:18px;background:#a8652b center/cover;display:flex;align-items:end;padding:10px;text-align:left}
+.foto:hover{transform:scale(1.03)}.foto span{background:#3b2417cc;border-radius:8px;padding:2px 8px;font-size:.85rem}
+dialog{border:0;border-radius:20px;padding:12px;width:min(92vw,700px);background:var(--cartao);color:var(--texto);text-align:center}
+dialog div{height:65vh;border-radius:12px;background:#a8652b center/contain no-repeat;margin-bottom:8px}
+.linha{display:flex;justify-content:space-between;border-bottom:1px solid var(--ouro);padding:8px 0}
+iframe{width:100%;height:320px;border:0;border-radius:20px}
+.cartao{background:var(--cartao);border-radius:18px;padding:20px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ouro{color:var(--ouro);font-size:1.3rem}
+#estrelas button{background:none;color:var(--ouro);font-size:2.2rem;padding:2px}
+textarea{width:100%;font:inherit;border-radius:12px;padding:12px}
+footer{margin-top:60px;background:#3b2417;color:#fbf4e6;text-align:center;padding:32px 16px}footer nav{justify-content:center;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav id="menu"><a href="#sobre">A padaria</a><a href="#galeria">Galeria</a><a href="#horarios">Horários</a><a href="#local">Localização</a><a href="#avaliacoes">Avaliações</a></nav><button id="som" aria-label="Desativar sons">🔊</button></header>
+<div class="capa"><div id="fundo"></div><div>
+<h1>Panificadora Bom Bocado</h1><p>O sabor que transforma seus momentos.</p><a class="botao" href="#sobre">Conheça nossa padaria</a>
+</div></div>
+<main>
+<section id="sobre" class="aparece"><h2>Nossa padaria</h2><p>Padaria no bairro Santo Inácio, em Cascavel - PR.<br>Preço: R$ 1 a R$ 40 por pessoa.</p><p>Avaliação inicial informada: 4,4 estrelas, com 264 avaliações. Esses números não entram na média deste site.</p></section>
+<section id="galeria" class="aparece"><h2>Galeria</h2><div id="mosaico"></div><p>Imagens ilustrativas.</p></section>
+<section id="horarios" class="aparece"><h2>Horários</h2><div id="dias"></div></section>
+<section id="local" class="aparece"><h2>Localização</h2><p>Avenida das Torres, 423 - Santo Inácio, Cascavel - PR, 85806-095</p>
+<iframe title="Mapa" loading="lazy" src="https://www.google.com/maps?q=Avenida%20das%20Torres%2C%20423%2C%20Cascavel%20PR%2085806-095&output=embed"></iframe>
+<a class="botao" target="_blank" rel="noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=Avenida%20das%20Torres%2C%20423%2C%20Cascavel%20PR%2085806-095">COMO CHEGAR</a></section>
+<section id="avaliacoes"><h2>Avaliações dos clientes</h2><div id="resumo"></div><p id="msg" role="status"></p>
+<div id="form" class="cartao" hidden><div id="estrelas"></div><textarea id="texto" rows="4" maxlength="500" placeholder="Como foi sua experiência?" aria-label="Comentário"></textarea><p id="conta">0/500</p><button id="enviar">Enviar avaliação</button></div>
+<div id="minha"></div><div id="lista"></div></section>
+</main>
+<footer><h2>Panificadora Bom Bocado</h2><p>Avenida das Torres, 423 - Santo Inácio, Cascavel - PR</p><nav id="rodape"></nav></footer>
+<dialog id="zoom"><div></div><p></p><form method="dialog"><button>Fechar</button></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// PREENCHA com os dados do seu projeto (use só a chave anon, nunca a service_role)
+const SUPABASE_URL = '';
+const SUPABASE_ANON_KEY = '';
+
+const $ = id => document.getElementById(id);
+function el(tag, texto, classe) { const e = document.createElement(tag); e.textContent = texto; if (classe) e.className = classe; return e; }
+$('rodape').innerHTML = $('menu').innerHTML;
+
+let som = true, audio;
+$('som').onclick = () => { som = !som; $('som').textContent = som ? '🔊' : '🔇'; $('som').setAttribute('aria-label', som ? 'Desativar sons' : 'Ativar sons'); };
+document.addEventListener('click', e => {
+  if (!som || !e.target.closest('button,a')) return;
+  audio ??= new AudioContext(); audio.resume();
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.frequency.setValueAtTime(660, t); o.frequency.exponentialRampToValueAtTime(990, t + .08);
+  g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.001, t + .15);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .16);
+});
+addEventListener('scroll', () => { if (scrollY < innerHeight) $('fundo').style.translate = `0 ${scrollY * .2}px`; }, { passive: true });
+const obs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('visto')));
+document.querySelectorAll('.aparece').forEach(s => obs.observe(s));
+
+[['Pães franceses','paes'],['Croissants','croissants'],['Bolos','bolos'],['Doces','doces'],['Salgados','salgados'],['Confeitaria','confeitaria']].forEach(([nome, arq]) => {
+  const b = el('button', '', 'foto'); b.style.backgroundImage = `url(images/${arq}.jpg)`; b.append(el('span', nome));
+  b.onclick = () => { const z = $('zoom'); z.querySelector('div').style.backgroundImage = b.style.backgroundImage; z.querySelector('p').textContent = nome; z.showModal(); };
+  $('mosaico').append(b);
+});
+// Só preencha horários confirmados
+[['Segunda-feira','Abre às 07:00'],['Terça-feira'],['Quarta-feira'],['Quinta-feira'],['Sexta-feira'],['Sábado'],['Domingo']].forEach(([d, h]) => {
+  const l = el('div', '', 'linha'); l.append(el('span', d), el('span', h || 'A confirmar')); $('dias').append(l);
+});
+
+const db = SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let nota = 0;
+function dispositivo() {
+  let id = localStorage.getItem('bb-id');
+  if (!id) { id = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem('bb-id', id); }
+  return id;
+}
+const estrelas = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+function cartao(a) {
+  const c = el('article', '', 'cartao');
+  c.append(el('div', estrelas(a.nota), 'ouro'), el('p', a.comentario), el('small', new Date(a.criado_em).toLocaleDateString('pt-BR')));
+  return c;
+}
+for (let i = 1; i <= 5; i++) {
+  const b = el('button', '☆'); b.setAttribute('aria-label', i + ' estrelas');
+  b.onclick = () => { nota = i; [...$('estrelas').children].forEach((s, j) => { s.textContent = j < i ? '★' : '☆'; if (j < i) s.animate([{ scale: 1 }, { scale: 1.4 }, { scale: 1 }], 300); }); };
+  $('estrelas').append(b);
+}
+$('texto').oninput = () => $('conta').textContent = $('texto').value.length + '/500';
+
+async function carregar() {
+  const [l, r, m] = await Promise.all([db.rpc('listar_avaliacoes'), db.rpc('resumo_avaliacoes'), db.rpc('minha_avaliacao', { p_dispositivo: dispositivo() })]);
+  if (l.error || r.error || m.error) { $('msg').textContent = 'Não foi possível carregar as avaliações. Recarregue a página.'; return; }
+  const { total, media, distribuicao } = r.data;
+  $('resumo').replaceChildren(el('h2', total ? Number(media).toFixed(1).replace('.', ',') + ' ★' : 'Sem notas'), el('p', `Total de avaliações neste site: ${total}`),
+    ...[5,4,3,2,1].map(n => { const d = el('div', n + '★ '), p = el('progress', ''); p.max = total || 1; p.value = distribuicao[n] || 0; d.append(p, ' ' + p.value); return d; }));
+  $('lista').replaceChildren(...l.data.map(cartao));
+  $('form').hidden = m.data.length > 0;
+  $('minha').replaceChildren(...(m.data[0] ? [el('h3', 'Sua avaliação'), cartao(m.data[0])] : []));
+}
+$('enviar').onclick = async () => {
+  if (!nota || !$('texto').value.trim()) { $('msg').textContent = 'Escolha as estrelas e escreva um comentário.'; return; }
+  $('enviar').disabled = true;
+  const { error } = await db.rpc('enviar_avaliacao', { p_nota: nota, p_comentario: $('texto').value, p_dispositivo: dispositivo() });
+  await carregar();
+  $('msg').textContent = !error ? 'Obrigado por compartilhar sua experiência!' : error.code === '23505' ? 'Este dispositivo já enviou uma avaliação.' : error.code === 'P0001' ? error.message : 'Não foi possível enviar. Tente novamente.';
+  $('enviar').disabled = false;
+};
+if (db) carregar(); else $('msg').textContent = 'As avaliações estarão disponíveis em breve.';
+</script>
+</body>
+</html>
